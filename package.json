@@ -1,0 +1,22 @@
+
+{
+  "name": "e-learning-platform",
+  "version": "1.0.0",
+  "description": "E-Learning Content and Quiz Management Platform (Express + MongoDB + SPA)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node -e \"const {spawn}=require('child_process');const http=require('http');const open=()=>spawn('cmd',['/c','start','','http://localhost:5000'],{stdio:'ignore',detached:true}).unref();const s=spawn('node',['server/index.js'],{stdio:'inherit'});let opened=false;const check=()=>{if(opened)return;const r=http.get('http://localhost:5000',res=>{if(!opened){opened=true;open()}res.resume()});r.on('error',()=>{});};const t=setInterval(check,1000);s.on('exit',()=>clearInterval(t));\"",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js",
+    "open": "start http://localhost:5000"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^1.4.5-lts.2"
+  }
+}
